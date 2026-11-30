@@ -1,34 +1,18 @@
 {
-  config,
-  lib,
   pkgs,
   ...
 }:
+let
+  ports = import ./ports.nix;
+in
 {
-  options.services.lisail = {
-    port = lib.mkOption {
-      type = lib.types.port;
-      default = 8000;
-      description = "Port used by the Lisail HTTP server.";
-    };
-    maintenancePort = lib.mkOption {
-      type = lib.types.port;
-      default = 8011;
-      description = "Port used by the Lisail maintenance HTTP server.";
-    };
-  };
-
   config = {
+
+    # Users
     users.groups.lisail.members = [
       "nobe4"
       "tpoulet"
     ];
-
-    users.users.lisail = {
-      isSystemUser = true;
-      group = "lisail";
-      home = "/var/lib/lisail";
-    };
 
     security.sudo.extraRules = [
       {
@@ -48,6 +32,13 @@
       }
     ];
 
+    users.users.lisail = {
+      isSystemUser = true;
+      group = "lisail";
+      home = "/var/lib/lisail";
+    };
+
+    # Systemd
     systemd.services.lisail = {
       description = "Lisail HTTP server";
       wantedBy = [ "multi-user.target" ];
@@ -55,7 +46,7 @@
       environment = {
         HOME = "/var/lib/lisail";
         NIX_PATH = "nixpkgs=${pkgs.path}";
-        LISAIL_PORT = "${toString config.services.lisail.port}";
+        LISAIL_PORT = "${toString ports.lisail}";
       };
       serviceConfig = {
         ExecStart = "/var/lib/lisail/lisail";
@@ -88,6 +79,60 @@
         Type = "oneshot";
         ExecStart = "${pkgs.systemd}/bin/systemctl restart lisail.service";
       };
+    };
+
+    # HTTP
+    users.users.nginx.extraGroups = [ "lisail" ];
+    systemd.tmpfiles.rules = [
+      "d /var/lib/lisail 2770 lisail lisail -"
+    ];
+
+    services.traefik.dynamicConfigOptions.http = {
+      routers.lisail = {
+        entryPoints = [ "https" ];
+        rule = "Host(`lisail.org`)";
+        service = "lisail";
+        middlewares = [
+          "lisail-404"
+          "lisail-5xx"
+        ];
+        tls.certResolver = "letsencrypt";
+      };
+    };
+
+    services.traefik.dynamicConfigOptions.http.services.lisail.loadBalancer.servers = [
+      { url = "http://127.0.0.1:${toString ports.lisail}"; }
+    ];
+
+    services.traefik.dynamicConfigOptions.http.middlewares.lisail-5xx.errors = {
+      status = [ "502-504" ];
+      service = "lisail-errors";
+      query = "/5XX.html";
+    };
+    services.traefik.dynamicConfigOptions.http.middlewares.lisail-404.errors = {
+      status = [ "404" ];
+      service = "lisail-errors";
+      query = "/404.html";
+    };
+
+    services.traefik.dynamicConfigOptions.http.services.lisail-errors.loadBalancer.servers = [
+      { url = "http://127.0.0.1:${toString ports.lisail_errors}"; }
+    ];
+
+    services.nginx.virtualHosts.lisail-errors = {
+      listen = [
+        {
+          addr = "127.0.0.1";
+          port = ports.lisail_errors;
+        }
+      ];
+      root = "/var/lib/lisail";
+      extraConfig = ''
+        add_header Cache-Control "no-store" always;
+      '';
+      locations."= /404.html".tryFiles = "$uri =503";
+      locations."= /5XX.html".tryFiles = "$uri =503";
+      locations."/".extraConfig = "return 404;";
     };
   };
 }

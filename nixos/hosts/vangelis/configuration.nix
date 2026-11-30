@@ -8,6 +8,7 @@
     ./services/traefik.nix
     ./services/drop.nix
     ./services/linote.nix
+    ./services/lisail.nix
   ];
 
   deployment = {

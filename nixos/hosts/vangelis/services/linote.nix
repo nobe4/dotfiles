@@ -1,18 +1,15 @@
 {
   config,
-  lib,
   pkgs,
   ...
 }:
+let
+  ports = import ./ports.nix;
+in
 {
-  options.services.linote = {
-    port = lib.mkOption {
-      type = lib.types.port;
-      default = 8002;
-      description = "Port used by the linote HTTP server.";
-    };
-  };
-
+  imports = [
+    (import ../../../packages/age.nix { inherit pkgs; }).module
+  ];
   config = {
     age.secrets.linote-htpasswd.file = ../../../secrets/vangelis-linote-htpasswd.age;
 
@@ -29,7 +26,7 @@
         tls.certResolver = "letsencrypt";
       };
       services.linote.loadBalancer.servers = [
-        { url = "http://localhost:${toString config.services.linote.port}"; }
+        { url = "http://localhost:${toString ports.linote}"; }
       ];
     };
 
@@ -54,7 +51,7 @@
       environment = {
         HOME = "/var/lib/linote";
         NIX_PATH = "nixpkgs=${pkgs.path}";
-        LINOTE_LISTEN_ADDR = "localhost:${toString config.services.linote.port}";
+        LINOTE_LISTEN_ADDR = "localhost:${toString ports.linote}";
       };
       serviceConfig = {
         ExecStart = "/var/lib/linote/linote";

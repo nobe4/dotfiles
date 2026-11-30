@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  port = 8012;
+  ports = import ./ports.nix;
 in
 {
   age.secrets.drop-htpasswd.file = ../../../secrets/vangelis-drop-htpasswd.age;
@@ -13,7 +13,7 @@ in
     listen = [
       {
         addr = "127.0.0.1";
-        inherit port;
+        port = ports.drop;
       }
     ];
     root = "/var/lib/drop";
@@ -41,7 +41,7 @@ in
       tls.certResolver = "letsencrypt";
     };
     services.drop.loadBalancer.servers = [
-      { url = "http://127.0.0.1:${toString port}"; }
+      { url = "http://127.0.0.1:${toString ports.drop}"; }
     ];
   };
 
