@@ -32,6 +32,7 @@ in
     ../../packages/i2c.nix
     ../../packages/bluetooth.nix
     ../../packages/media.nix
+    ../../packages/waydroid
 
     agenix.module
 
