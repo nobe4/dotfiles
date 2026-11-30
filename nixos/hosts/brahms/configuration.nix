@@ -14,7 +14,7 @@ in
     "${
       fetchGit {
         url = "https://github.com/NixOS/nixos-hardware.git";
-        rev = "60a624466c08787ee8303393b7d4752d1826f14f";
+        rev = "ea392e95934155edf72f1caece1d6ba4d05cbcbb";
       }
     }/apple/t2"
 
@@ -26,13 +26,11 @@ in
     ../../packages/i18n.nix
     ../../packages/system.nix
     ../../packages/network/mdns.nix
-    ../../packages/network/mullvad/service.nix
     ../../packages/wayland/mini.nix
     ../../packages/kitty.nix
     ../../packages/bluetooth.nix
-    ../../packages/media.nix
 
-    ../../../private/nixos/hosts/brahms/configuration.nix
+    ../../packages/network/mullvad
   ];
 
   hardware.graphics = {
@@ -66,6 +64,12 @@ in
       ];
     }
   ];
+
+  nix.settings.trusted-users = [
+    "root"
+    "nobe4"
+  ];
+  age.identityPaths = [ "/home/nobe4/.ssh/id_ed25519" ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader = {

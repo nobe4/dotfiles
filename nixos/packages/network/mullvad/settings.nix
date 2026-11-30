@@ -1,4 +1,5 @@
 # see https://wiki.nixos.org/wiki/Mullvad_VPN
+# TODO: setup some variables to have different setup
 {
   relay_settings.normal = {
     location.only.location.country = "de";

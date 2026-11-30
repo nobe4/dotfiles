@@ -26,7 +26,7 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/1a413478-64b6-4f89-a666-5e73d9fd44dd";
+    device = "/dev/disk/by-uuid/7b1d431f-9931-44dd-9832-709c37c60f4b";
     fsType = "ext4";
   };
 
@@ -39,17 +39,8 @@
     ];
   };
 
-  fileSystems."/macos_share" = {
-    device = "/dev/disk/by-uuid/3F74-53AB";
-    fsType = "vfat";
-    options = [
-      "fmask=0022"
-      "dmask=0022"
-    ];
-  };
-
   swapDevices = [
-    { device = "/dev/disk/by-uuid/0f691dab-5020-48aa-9c7e-e958d987f7ef"; }
+    { device = "/dev/disk/by-uuid/26a85a8f-bc00-4ef4-842d-8b45471e74dd"; }
   ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";

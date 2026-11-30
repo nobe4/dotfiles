@@ -1,8 +1,6 @@
 # mullvad as a service, auto-start and set settings.
 { pkgs, ... }:
 {
-  imports = [ ./default.nix ];
-
   environment.systemPackages = [
     (pkgs.makeAutostartItem {
       name = "mullvad-vpn";
