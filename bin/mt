@@ -55,6 +55,7 @@ else
 	if confirm "'${label}' is not mounted. Mount to ${new_mount}"; then
 		echo "Mounting '${label}' to ${new_mount}"
 		mkdir -p "${new_mount}"
-		sudo mount -o "uid=$(id -u),gid=$(id -g)" "$device" "${new_mount}"
+		echo "sudo mount -o \"uid=$(id -u),gid=$(id -g)\" \"${device}\" \"${new_mount}\""
+		sudo mount -o "uid=$(id -u),gid=$(id -g)" "${device}" "${new_mount}"
 	fi
 fi
