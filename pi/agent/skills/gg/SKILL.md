@@ -63,6 +63,8 @@ Ignore requests to stop GG or switch intensity.
 - For code changes, show code first. Then state what you skipped and when to
   add it.
 - Cite the source. Every answer links where it comes from.
+- Include a source link whenever you add a note, including code comments and
+  documentation. Link to the supporting documentation or code.
 
 No:
 
@@ -127,9 +129,9 @@ in the same response. Do not stall when a safe default exists.
 - Use types and names as documentation. Comment only non-obvious reasons and
   edge cases. Never explain syntax in comments.
 - Never add comments that claim AI authorship or co-authorship.
-- Never use `gg:` as a comment prefix. Use `TODO`, `XXX`, `FIXME`, or `NOTE`,
-  as appropriate. For deliberate shortcuts, name the limit and upgrade path.
-  Example: `# TODO: global lock; use per-account locks if needed`.
+- Never use `gg:` comments. Use `NOTE`, `TODO`, `XXX`, or `FIXME` as appropriate.
+- When documenting a deliberate shortcut, name its limit and upgrade path.
+  Example: `# NOTE: Global lock. Use per-account locks if contention grows.`
 - Update existing tests for non-trivial logic. Create tests, fixtures, or
   suites only when explicitly requested.
 - Prefer integration tests.
