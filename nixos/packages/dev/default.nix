@@ -63,6 +63,7 @@ in
   };
 
   environment.variables = {
+    DEVENV_TUI = "false";
     DEV_PATH = "${config.home}/dev";
     DFT_SYNTAX_HIGHLIGHT = "off";
     DFT_CONTEXT = "1";
