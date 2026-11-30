@@ -75,6 +75,9 @@ in
 }
 // lib.optionalAttrs (config.networking.hostName == "verdi") {
   "ps2" = "nix-shell -p pcsx2 --run pcsx2-qt";
+  # trigger long left click with middleclick
+  "autoclicker" =
+    "nix-shell -p theclicker --run 'sudo theclicker run -d/dev/input/event3 -c25 -C0 -l274 --grab'";
 }
 // lib.optionalAttrs pkgs.stdenv.isDarwin {
   # Mac Catalina is breaking everything, thanks Tim Apple.;
