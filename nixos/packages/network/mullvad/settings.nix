@@ -1,5 +1,5 @@
 # see https://wiki.nixos.org/wiki/Mullvad_VPN
-# TODO: setup some variables to have different setup
+{ lockdown_mode ? false, auto_connect ? false }:
 {
   relay_settings.normal = {
     location.only.location.country = "de";
@@ -45,8 +45,7 @@
   };
   update_default_location = false;
   allow_lan = true;
-  lockdown_mode = true;
-  auto_connect = true;
+  inherit lockdown_mode auto_connect;
   tunnel_options = {
     wireguard = {
       mtu = null;

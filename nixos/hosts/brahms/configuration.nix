@@ -29,9 +29,21 @@ in
     ../../packages/wayland/mini.nix
     ../../packages/kitty.nix
     ../../packages/bluetooth.nix
-
     ../../packages/network/mullvad
   ];
+
+  # https://wiki.nixos.org/wiki/Specialisation
+  # Enable until reboot:
+  # sudo /nix/var/nix/profiles/system/specialisation/private/bin/switch-to-configuration test
+  # Disable:
+  # sudo /nix/var/nix/profiles/system/bin/switch-to-configuration test
+  specialisation.private.configuration = {
+    imports = [
+      ../../packages/network/mullvad/lockdown.nix
+      ../../../private/nixos/hosts/brahms/configuration.nix
+    ];
+
+  };
 
   hardware.graphics = {
     enable = true;
@@ -69,7 +81,6 @@ in
     "root"
     "nobe4"
   ];
-  age.identityPaths = [ "/home/nobe4/.ssh/id_ed25519" ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader = {
