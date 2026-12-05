@@ -126,7 +126,7 @@ in
           port = ports.lisail_errors;
         }
       ];
-      root = "/var/lib/lisail";
+      root = "/var/lib/lisail/static";
       extraConfig = ''
         add_header Cache-Control "no-store" always;
       '';
