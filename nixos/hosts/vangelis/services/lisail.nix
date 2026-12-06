@@ -68,6 +68,78 @@ in
       };
     };
 
+    systemd.services.lisail-backup = {
+      description = "Create a lisail SQLite snapshot";
+      after = [ "lisail.service" ];
+      path = [
+        pkgs.coreutils
+        pkgs.findutils
+        pkgs.sqlite
+      ];
+      serviceConfig = {
+        Type = "oneshot";
+        User = "lisail";
+        Group = "lisail";
+        StateDirectory = "lisail/backups";
+        StateDirectoryMode = "2750";
+        UMask = "0027";
+        PrivateTmp = true;
+        ProtectSystem = "strict";
+        ProtectHome = true;
+        ReadWritePaths = [ "/var/lib/lisail/data" ];
+        NoNewPrivileges = true;
+      };
+      script = ''
+        set -eu
+        directory=/var/lib/lisail/backups
+
+        temporary=$(mktemp "$directory/.backup.XXXXXXXXXX")
+        trap 'rm -f -- "$temporary"' EXIT
+        trap 'exit 1' HUP INT TERM
+
+        sqlite3 \
+          -batch \
+          -bail \
+          -readonly \
+          -ifexists \
+          /var/lib/lisail/data/lisail.db \
+          ".timeout 5000" \
+          ".backup '$temporary'"
+
+        result=$(
+          sqlite3 \
+            -batch \
+            -bail \
+            -readonly \
+            -ifexists \
+            "$temporary" \
+            'PRAGMA quick_check;'
+        )
+        if [ "$result" != ok ]; then
+          printf 'Backup validation failed: %s\n' "$result" >&2
+          exit 1
+        fi
+
+        file="$directory/lisail.backup.$(date -u +%Y%m%dT%H%M%S).db"
+
+        # Atomically make the backup visible, prevents rsync from pulling
+        # unfinished backup.
+        ln -- "$temporary" "$file"
+        chmod 0640 "$file"
+
+        # Cleanup backups older than 1 day.
+        find "$directory" -maxdepth 1 -type f -name 'lisail.db.backup.*' -mmin +86400 -delete
+      '';
+    };
+
+    systemd.timers.lisail-backup = {
+      wantedBy = [ "timers.target" ];
+      timerConfig = {
+        OnCalendar = "hourly";
+        Persistent = true;
+      };
+    };
+
     systemd.paths.lisail-restart = {
       wantedBy = [ "multi-user.target" ];
       after = [ "lisail.service" ];
