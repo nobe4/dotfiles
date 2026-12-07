@@ -30,19 +30,17 @@ in
     ../../packages/kitty.nix
     ../../packages/bluetooth.nix
     ../../packages/network/mullvad
+    ../../packages/1password.nix
+    ../../packages/dev
+    ../../packages/dev/pi.nix
   ];
 
   # https://wiki.nixos.org/wiki/Specialisation
-  # Enable until reboot:
-  # sudo /nix/var/nix/profiles/system/specialisation/private/bin/switch-to-configuration test
-  # Disable:
-  # sudo /nix/var/nix/profiles/system/bin/switch-to-configuration test
-  specialisation.private.configuration = {
+  specialisation.locked.configuration = {
     imports = [
       ../../packages/network/mullvad/lockdown.nix
       ../../../private/nixos/hosts/brahms/configuration.nix
     ];
-
   };
 
   hardware.graphics = {
@@ -50,18 +48,18 @@ in
     extraPackages = with pkgs; [ intel-media-driver ];
   };
 
-  # Repo goes into the store; symlink it to a predictable path.
-  dotfiles = builtins.path {
-    path = ../../..;
-    name = "dotfiles";
-  };
+  # TODO: this might benefits from some refactoring, but using `ln` is not
+  # possible anymore due to it being a reference to the repo's root only.
+  # Bootstrap: point ~/.config/dotfiles at the repo checkout.
+  system.userActivationScripts.dotfiles-link.text = ''
+    ln --verbose --force --symbolic --no-target-directory \
+      "/home/nobe4/dev/nobe4/dotfiles" \
+      "/home/nobe4/.config/dotfiles" >> /tmp/ln-logs 2>&1
 
-  ln = [
-    [
-      ""
-      "${config.home}/.config/dotfiles"
-    ]
-  ];
+    ln --verbose --force --symbolic --no-target-directory \
+      "/home/nobe4/dev/nobe4/dotfiles-private/" \
+      "/home/nobe4/dev/nobe4/dotfiles/private" >> /tmp/ln-logs 2>&1
+  '';
 
   # Don't require a password for sudo for nobe4.
   # This is important for colmena apply to work.
@@ -121,15 +119,13 @@ in
 
   services.logind.lidSwitch = "ignore";
 
-  environment.systemPackages = with pkgs; [
-    vim
-    git
-    htop
-    brightnessctl
-    kitty
-    firefox
-  ];
+  users.users.nobe4 = {
+    packages = with pkgs; [
+      vlc
+      firefox
+      brightnessctl
+    ];
+  };
 
-  # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion.
-  system.stateVersion = "26.05"; # Did you read the comment?
+  system.stateVersion = "26.05"; # Do not change, see https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion.
 }
