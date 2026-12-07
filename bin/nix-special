@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
+#/ Usage: nix-special [-h] [specialisation]
+#/
+#/ Show available specialisations, or switch to it if specified.
 
 set -euo pipefail
+
+show_help() { grep ^#/ <"${0}" |cut -c4- ;}
+[[ "$*" == "-h" ]] && show_help && exit 0
 
 if (( $# > 1 )); then
 	printf 'Usage: nix-special [SPECIALISATION]\n' >&2
