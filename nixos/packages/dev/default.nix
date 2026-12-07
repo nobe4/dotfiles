@@ -10,9 +10,16 @@ let
   isDarwin = pkgs.stdenv.isDarwin;
 in
 {
+  imports = [
+    ./gpg.nix # Required for git signing
+  ];
+
   users.users.nobe4.packages =
     with pkgs;
     [
+      gcc
+      gnumake
+
       entr
       fzf
       fd

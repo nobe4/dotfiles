@@ -67,8 +67,6 @@ in
 
   users.users.nobe4 = {
     packages = with pkgs; [
-      pinentry-qt
-
       signal-desktop
       discord
 
@@ -111,11 +109,6 @@ in
   };
 
   security.polkit.enable = true;
-  programs.gnupg.agent = {
-    enable = true;
-    enableSSHSupport = true;
-    pinentryPackage = pkgs.pinentry-qt;
-  };
 
   users.users.nobe4 = {
     openssh.authorizedKeys.keys = [ keys.nobe4_wagner ];
