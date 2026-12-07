@@ -6,12 +6,16 @@ in
   users.users = {
     root.openssh.authorizedKeys.keys = [
       ssh_keys.nobe4_verdi
+      ssh_keys.nobe4_brahms
     ];
 
     nobe4 = {
       isNormalUser = true;
       extraGroups = [ "wheel" ];
-      openssh.authorizedKeys.keys = [ ssh_keys.nobe4_verdi ];
+      openssh.authorizedKeys.keys = [
+        ssh_keys.nobe4_verdi
+        ssh_keys.nobe4_brahms
+      ];
     };
 
     tpoulet = {

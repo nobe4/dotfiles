@@ -12,18 +12,22 @@ in
   ];
   "vangelis-drop-htpasswd.age".publicKeys = [
     keys.nobe4_verdi
+    keys.nobe4_brahms
     keys.nobe4_vangelis
   ];
   "vangelis-linote-htpasswd.age".publicKeys = [
     keys.nobe4_verdi
+    keys.nobe4_brahms
     keys.nobe4_vangelis
   ];
   "vangelis-lisail-htpasswd-admin.age".publicKeys = [
     keys.nobe4_verdi
+    keys.nobe4_brahms
     keys.nobe4_vangelis
   ];
   "vangelis-lisail-htpasswd-alpha.age".publicKeys = [
     keys.nobe4_verdi
+    keys.nobe4_brahms
     keys.nobe4_vangelis
   ];
   "mullvad-account-number.age".publicKeys = [
