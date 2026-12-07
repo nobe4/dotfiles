@@ -56,5 +56,5 @@ in
   brahms = { ... }: { };
   vangelis = { ... }: { };
 
-  # lasso   NAS, not nix
+  # lasso NAS, not nix
 }

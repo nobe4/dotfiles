@@ -122,6 +122,5 @@ in
   };
   services.openssh.enable = true;
 
-  # See https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion
-  system.stateVersion = "25.05"; # Do not change
+  system.stateVersion = "25.05"; # Do not change, see https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion.
 }
