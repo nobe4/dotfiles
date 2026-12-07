@@ -39,9 +39,10 @@ BarIcon {
                     height: 36
                     enabled: !switchSpecialisation.running
                     text: modelData
+                    textColor: modelData.startsWith("* ") ? Style.green : Style.fg
                     onClicked: {
                         root.switchError = "";
-                        switchSpecialisation.command = ["bash", root.scriptPath, modelData];
+                        switchSpecialisation.command = ["bash", root.scriptPath, modelData.slice(2)];
                         switchSpecialisation.running = true;
                     }
                 }
@@ -66,8 +67,9 @@ BarIcon {
         command: ["bash", root.scriptPath]
         stdout: StdioCollector {
             onStreamFinished: {
-                const output = text.trim();
-                root.specialisations = output ? output.split("\n") : [];
+                root.specialisations = text.split("\n").filter(function (line) {
+                    return line !== "";
+                });
             }
         }
     }

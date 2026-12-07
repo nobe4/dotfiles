@@ -16,7 +16,18 @@ for path in "${system}"/specialisation/*; do
 done
 
 if (( $# == 0 )); then
-	printf '%s\n' "${specialisations[@]}"
+	for specialisation in "${specialisations[@]}"; do
+		path="${system}/specialisation/${specialisation}"
+		if [[ "${specialisation}" == "default" ]]; then
+			path="${system}"
+		fi
+
+		if [[ /run/current-system -ef "${path}" ]]; then
+			printf '* %s\n' "${specialisation}"
+		else
+			printf '  %s\n' "${specialisation}"
+		fi
+	done
 	exit 0
 fi
 
