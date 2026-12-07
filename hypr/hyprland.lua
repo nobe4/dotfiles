@@ -24,6 +24,13 @@ hl.monitor({
 	scale    = 2,
 })
 
+hl.monitor({
+	output   = "eDP-1",
+	mode     = "preferred",
+	position = "auto",
+	scale    = 1.6,
+})
+
 
 -- Environment variables are set in ~/.config/uwsm/env
 
