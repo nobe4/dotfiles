@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if (( $# > 1 )); then
+	printf 'Usage: nix-special [SPECIALISATION]\n' >&2
+	exit 2
+fi
+
+system="$(readlink -f /nix/var/nix/profiles/system)"
+specialisations=("default")
+
+for path in "${system}"/specialisation/*; do
+	[[ -d "${path}" ]] || continue
+	specialisations+=("${path##*/}")
+done
+
+if (( $# == 0 )); then
+	printf '%s\n' "${specialisations[@]}"
+	exit 0
+fi
+
+for specialisation in "${specialisations[@]}"; do
+	[[ "${1}" == "${specialisation}" ]] || continue
+
+	if [[ "${specialisation}" == "default" ]]; then
+		specialisation=""
+	fi
+
+	exec sudo nixos-rebuild switch \
+		--specialisation "${specialisation}" \
+		--store-path "${system}" \
+		--no-reexec
+done
+
+printf 'Unknown specialisation: %s\n' "${1}" >&2
+exit 1

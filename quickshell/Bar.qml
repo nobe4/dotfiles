@@ -9,6 +9,7 @@ import "./widgets/clock/"
 import "./widgets/indicators/"
 import "./widgets/network/"
 import "./widgets/power/"
+import "./widgets/specialisation/"
 import "./widgets/stats/"
 import "./widgets/tray/"
 import "./widgets/volume/"
@@ -85,6 +86,10 @@ Variants {
             }
 
             Network {
+                height: parent.height
+            }
+
+            Specialisation {
                 height: parent.height
             }
 
