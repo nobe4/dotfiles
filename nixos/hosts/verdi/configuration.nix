@@ -50,6 +50,8 @@ in
   # Required to flash a qmk keyboard.
   hardware.keyboard.qmk.enable = true;
 
+  users.users.nobe4.extraGroups = [ "dialout" ];
+
   # Enable Graphical stuff to happen.
   boot.initrd.kernelModules = [ "amdgpu" ];
   hardware = {
