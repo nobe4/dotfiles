@@ -1,0 +1,43 @@
+/* Palette markers: https://github.com/nobe4/dotfiles/blob/main/bin/update-colors.py */
+/* Color names: https://github.com/lassekongo83/adw-colors */
+
+@define-color window_bg_color #101010; /* c1 */
+@define-color window_fg_color #e9e9e9; /* c16 */
+@define-color view_bg_color #101010; /* c1 */
+@define-color view_fg_color #e9e9e9; /* c16 */
+
+@define-color accent_color #7ac1e0; /* c13 */
+@define-color accent_bg_color #41a6d3; /* c5 */
+@define-color accent_fg_color #101010; /* c1 */
+
+@define-color headerbar_bg_color #101010; /* c1 */
+@define-color headerbar_fg_color #e9e9e9; /* c16 */
+@define-color headerbar_backdrop_color #101010; /* c1 */
+@define-color headerbar_border_color #7a7a7a; /* c9 */
+
+@define-color card_bg_color #101010; /* c1 */
+@define-color card_fg_color #e9e9e9; /* c16 */
+@define-color dialog_bg_color #101010; /* c1 */
+@define-color dialog_fg_color #e9e9e9; /* c16 */
+@define-color popover_bg_color #101010; /* c1 */
+@define-color popover_fg_color #e9e9e9; /* c16 */
+
+@define-color sidebar_bg_color #101010; /* c1 */
+@define-color sidebar_fg_color #e9e9e9; /* c16 */
+@define-color sidebar_backdrop_color #101010; /* c1 */
+@define-color secondary_sidebar_bg_color #101010; /* c1 */
+@define-color secondary_sidebar_fg_color #e9e9e9; /* c16 */
+@define-color secondary_sidebar_backdrop_color #101010; /* c1 */
+
+@define-color destructive_color #cf7280; /* c10 */
+@define-color destructive_bg_color #c75c66; /* c2 */
+@define-color destructive_fg_color #101010; /* c1 */
+@define-color error_color #cf7280; /* c10 */
+@define-color error_bg_color #c75c66; /* c2 */
+@define-color error_fg_color #101010; /* c1 */
+@define-color success_color #3aaf7d; /* c11 */
+@define-color success_bg_color #08904b; /* c3 */
+@define-color success_fg_color #101010; /* c1 */
+@define-color warning_color #eedf77; /* c12 */
+@define-color warning_bg_color #e7d13d; /* c4 */
+@define-color warning_fg_color #101010; /* c1 */

@@ -3,13 +3,13 @@
 { pkgs, ... }: {
 
   users.users.nobe4.packages = with pkgs; [
-    pinentry-qt
+    pinentry-tty
   ];
 
   programs.gnupg.agent = {
     enable = true;
     enableSSHSupport = true;
-    pinentryPackage = pkgs.pinentry-qt;
+    pinentryPackage = pkgs.pinentry-tty;
     settings = {
       default-cache-ttl = 86400;
       max-cache-ttl = 86400;
