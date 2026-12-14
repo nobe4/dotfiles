@@ -35,4 +35,8 @@ in
     keys.nobe4_brahms
   ];
   "wagner-slack-mark-read.age".publicKeys = [ keys.nobe4_wagner ];
+  "lasso-smb.age".publicKeys = [
+    keys.nobe4_verdi
+    keys.nobe4_brahms
+  ];
 }
