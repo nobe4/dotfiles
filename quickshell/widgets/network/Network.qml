@@ -93,7 +93,7 @@ Item {
         return lines.join("\n");
     }
 
-    width: networkIcon.width + speedText.implicitWidth + 4
+    width: networkIcon.width + (root.connected ? speedText.implicitWidth + 4 : 0)
 
     BarIcon {
         id: networkIcon
@@ -107,14 +107,31 @@ Item {
                 return Style.orange;
             return Style.fg;
         }
-        text: root.wiredDevice ? "" : root.wifiNetwork ? "" : "⚠"
+        text: {
+            if (root.wiredDevice)
+                return "";
+            if (!root.wifiNetwork)
+                return "󰤮";
+
+            const strength = root.signalStrength();
+            if (strength >= 80)
+                return "󰤨";
+            if (strength >= 60)
+                return "󰤥";
+            if (strength >= 40)
+                return "󰤢";
+            if (strength >= 20)
+                return "󰤟";
+            return "󰤯";
+        }
     }
 
     Text {
         id: speedText
+        visible: root.connected
 
         anchors.right: networkIcon.left
-        anchors.rightMargin: 0
+        anchors.rightMargin: -4
         anchors.verticalCenter: parent.verticalCenter
         color: Style.fg
         font.family: Style.fontFamily
