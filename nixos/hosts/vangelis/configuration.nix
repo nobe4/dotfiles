@@ -9,6 +9,7 @@
     ./services/traefik.nix
     ./services/linote.nix
     ./services/lisail.nix
+    ./services/petit-chef.nix
     # ./services/drop.nix
   ];
 

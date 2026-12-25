@@ -6,30 +6,19 @@ let
   ports = import ./ports.nix;
 in
 {
+  imports = [
+    (import ../sudo-service.nix {
+      group = "lisail";
+      service = "lisail";
+    })
+  ];
+
   config = {
 
     # Users
     users.groups.lisail.members = [
       "nobe4"
       "tpoulet"
-    ];
-
-    security.sudo.extraRules = [
-      {
-        groups = [ "lisail" ];
-        runAs = "root";
-        commands =
-          map
-            (command: {
-              inherit command;
-              options = [ "NOPASSWD" ];
-            })
-            [
-              "/run/current-system/sw/bin/systemctl ^(start|stop|restart|reload|reset-failed) lisail([.]service)?$"
-              "/run/current-system/sw/bin/systemctl ^--no-pager status lisail([.]service)?$"
-              "/run/current-system/sw/bin/journalctl ^--no-pager --follow --unit lisail([.]service)?$"
-            ];
-      }
     ];
 
     users.users.lisail = {

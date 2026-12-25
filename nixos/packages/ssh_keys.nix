@@ -11,4 +11,5 @@
 
   # external
   tpoulet_all = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH0eT3xfNo9stAN2TPmuqnsyh/GDfHzbUXmwj96YcyfC";
+  antoine_all = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE+FaIFqwz3ND2aByh4efHnXl45w0qnO8WZuey2+gc+V nobe4@brahms";
 }

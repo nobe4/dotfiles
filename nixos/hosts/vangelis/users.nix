@@ -22,6 +22,11 @@ in
       isNormalUser = true;
       openssh.authorizedKeys.keys = [ ssh_keys.tpoulet_all ];
     };
+
+    antoine = {
+      isNormalUser = true;
+      openssh.authorizedKeys.keys = [ ssh_keys.antoine_all ];
+    };
   };
 
   # Don't require a password for sudo for nobe4.
