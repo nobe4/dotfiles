@@ -32,8 +32,6 @@ in
   };
 
   users.users.nobe4.packages = with pkgs; [
-    nix-search-tv
-
     colmena
 
     (import ./nix-rebuild.nix { inherit pkgs config; })

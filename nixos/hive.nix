@@ -37,22 +37,14 @@ in
       _module.args.pkgs-unstable = nixos-unstable;
       networking.hostName = name;
       deployment = {
+      allowLocalDeployment = true;
         targetHost = lib.mkDefault (name + ".local");
         targetUser = "nobe4";
       };
       imports = [ ./hosts/${name}/configuration.nix ];
     };
 
-  verdi =
-    { ... }:
-    {
-      deployment = {
-        # must use colmena apply-local
-        allowLocalDeployment = true;
-        targetHost = null;
-      };
-    };
-
+  verdi = { ... }: { };
   brahms = { ... }: { };
   vangelis = { ... }: { };
 

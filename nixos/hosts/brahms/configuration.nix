@@ -1,10 +1,7 @@
-{
-  config,
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 let
   keys = import ../../packages/ssh_keys.nix;
+  agenix = import ../../packages/age.nix { inherit pkgs; };
 in
 {
   imports = [
@@ -22,6 +19,7 @@ in
 
     ../../users/nobe4.nix
 
+    ../../packages/nix
     ../../packages/shell
     ../../packages/i18n.nix
     ../../packages/system.nix
@@ -33,6 +31,8 @@ in
     ../../packages/1password.nix
     ../../packages/dev
     ../../packages/dev/pi.nix
+
+    agenix.module
   ];
 
   # https://wiki.nixos.org/wiki/Specialisation
@@ -117,13 +117,14 @@ in
 
   console.keyMap = "colemak";
 
-  services.logind.lidSwitch = "ignore";
+  services.logind.settings.Login.HandleLidSwitch = "ignore";
 
   users.users.nobe4 = {
     packages = with pkgs; [
       vlc
       firefox
       brightnessctl
+      agenix.cli
     ];
   };
 
